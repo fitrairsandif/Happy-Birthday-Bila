@@ -104,19 +104,35 @@ button.yellow { background: var(--yellow); }
     background: var(--white); padding: 10px 10px 40px 10px;
     border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black);
     transition: 0.3s; position: relative; aspect-ratio: 4/5;
+    cursor: pointer; /* Menandakan bisa diklik */
 }
 .polaroid:nth-child(odd) { transform: rotate(-3deg); }
 .polaroid:nth-child(even) { transform: rotate(3deg); }
-.polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
-.polaroid img { width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--black); background: #eee;}
+.polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; box-shadow: 8px 8px 0 var(--pink); }
+.polaroid img { width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--black); background: #eee; pointer-events: none; /* Agar klik tembus ke div polaroid */}
 .polaroid span { position: absolute; bottom: 10px; left: 0; width: 100%; text-align: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; }
-.caption { display: none; /* Sembunyikan caption lama karena sudah ada teks di polaroid */ }
+
+/* --- LIGHTBOX (ZOOM FOTO) --- */
+#lightbox {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px); padding: 20px;
+}
+#lightbox.active { opacity: 1; pointer-events: auto; }
+#lightbox img {
+    max-width: 100%; max-height: 85vh; border: 5px solid var(--white);
+    box-shadow: 0 0 30px rgba(255, 62, 138, 0.5); transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); object-fit: contain;
+}
+#lightbox.active img { transform: scale(1); }
+.close-hint { position: absolute; top: 20px; right: 20px; color: var(--white); font-size: 30px; font-weight: 900; cursor: pointer; font-family: 'Syne', sans-serif;}
 
 /* --- SURAT (BENTO BOX STYLE) --- */
 .bento-letter {
     background: var(--purple); color: var(--white); border: 3px solid var(--black);
     border-radius: 20px; padding: 30px; box-shadow: 8px 8px 0 var(--black);
-    text-align: left; position: relative;
+    text-align: left; position: relative; margin-top: 30px;
 }
 .letter-content { font-size: 18px; font-weight: 500; line-height: 1.8; white-space: pre-line; }
 .signature { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; text-align: right; margin-top: 30px; color: var(--yellow); text-shadow: 2px 2px 0 var(--black);}
@@ -131,9 +147,7 @@ button.yellow { background: var(--yellow); }
 .hidden { display: none; }
 
 /* --- MUSIC PLAYER FLOATING --- */
-.music-player {
-    position: fixed; top: 20px; right: 20px; z-index: 100;
-}
+.music-player { position: fixed; top: 20px; right: 20px; z-index: 100; }
 #musicBtn {
     width: 60px; height: 60px; border-radius: 50%; padding: 0;
     font-size: 24px; display: flex; align-items: center; justify-content: center;
@@ -189,35 +203,38 @@ button.yellow { background: var(--yellow); }
 <section id="memories" style="background: rgba(255,62,138,0.05);">
     <div class="wrap">
         <h2>CORE <span class="highlight">MEMORIES</span></h2>
-        <p>Beberapa *frame* yang selalu *ngasih* energi positif.</p>
+        <p>Beberapa *frame* yang selalu *ngasih* energi positif. <br><small>(Klik fotonya buat lihat lebih jelas!)</small></p>
         
         <div class="gallery">
+            <!-- Foto 1 -->
             <div>
-                <div class="polaroid">
+                <div class="polaroid" onclick="zoomFoto(this)">
                     <img src="foto1.jpg" alt="Kenangan 1" onerror="this.remove();this.parentElement.innerHTML='<span style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);\'>[foto1.jpg]</span>'">
                     <span>MOMEN 1</span>
                 </div>
             </div>
+            <!-- Foto 2 -->
             <div>
-                <div class="polaroid">
+                <div class="polaroid" onclick="zoomFoto(this)">
                     <img src="foto2.jpg" alt="Kenangan 2" onerror="this.remove();this.parentElement.innerHTML='<span style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);\'>[foto2.jpg]</span>'">
                     <span>MOMEN 2</span>
                 </div>
             </div>
+            <!-- Foto 3 -->
             <div>
-                <div class="polaroid">
+                <div class="polaroid" onclick="zoomFoto(this)">
                     <img src="foto3.jpg" alt="Kenangan 3" onerror="this.remove();this.parentElement.innerHTML='<span style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);\'>[foto3.jpg]</span>'">
                     <span>MOMEN 3</span>
                 </div>
             </div>
+            <!-- Foto 4 -->
             <div>
-                <div class="polaroid">
+                <div class="polaroid" onclick="zoomFoto(this)">
                     <img src="foto4.jpg" alt="Kenangan 4" onerror="this.remove();this.parentElement.innerHTML='<span style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);\'>[foto4.jpg]</span>'">
                     <span>MOMEN 4</span>
                 </div>
             </div>
         </div>
-        <p style="margin-top: 40px; font-weight: 700;">(Ganti foto di GitHub pakai nama: foto1.jpg, foto2.jpg, dst ya!)</p>
     </div>
 </section>
 
@@ -265,6 +282,12 @@ Keep shining, my favorite person!
     Dibuat dengan sepenuh hati (dan sedikit puyeng) oleh Fitra 💻✨
 </footer>
 
+<!-- LIGHTBOX HTML (Modal untuk Zoom Foto) -->
+<div id="lightbox" onclick="tutupZoom()">
+    <div class="close-hint">✖</div>
+    <img id="lightbox-img" src="" alt="Zoomed Foto">
+</div>
+
 <audio id="bgMusic" src="musik.mp3" loop preload="none"></audio>
 
 <script>
@@ -288,10 +311,30 @@ Keep shining, my favorite person!
         }
     });
 
+    // --- ZOOM FOTO (LIGHTBOX) LOGIC ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function zoomFoto(element) {
+        const img = element.querySelector('img');
+        // Cek apakah elemen img ada (tidak error/404)
+        if (img && img.complete && img.naturalHeight !== 0) {
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Kunci scroll layar
+        }
+    }
+
+    function tutupZoom() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = ''; // Kembalikan scroll
+        setTimeout(() => { lightboxImg.src = ''; }, 300); // Bersihkan src setelah animasi selesai
+    }
+
     // --- CONFETTI EFFECT (Saat tombol kejutan diklik) ---
     document.getElementById('wishBtn').addEventListener('click', () => {
         document.getElementById('surprise').classList.remove('hidden');
-        document.getElementById('wishBtn').style.display = 'none'; // Sembunyikan tombol
+        document.getElementById('wishBtn').style.display = 'none'; 
         
         const colors = ['#FF3E8A', '#9D4EDD', '#FFDE00', '#00E5FF'];
         
@@ -317,7 +360,6 @@ Keep shining, my favorite person!
             
             document.body.appendChild(confetti);
             
-            // Animasi jatuh
             setTimeout(() => {
                 confetti.style.top = '100vh';
                 confetti.style.transform = `rotate(${Math.random() * 720}deg)`;
