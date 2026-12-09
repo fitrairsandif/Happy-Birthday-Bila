@@ -174,21 +174,22 @@ button.yellow { background: var(--yellow); }
 #musicBtn.playing { animation: none; background: var(--pink); color: white; }
 @keyframes spin-slow { 100% { transform: rotate(360deg); } }
 
-/* --- FOOTER (DIPERKECIL) --- */
+/* --- FOOTER (DIPERKECIL & DIBERI SPACE BAWAH) --- */
 footer { 
     text-align: center; 
-    padding: 30px 10px; 
+    /* Padding bawah ditambah jadi 100px agar tidak tertutup nav */
+    padding: 40px 10px 100px 10px; 
     font-weight: 700; 
     background: var(--black); 
     color: var(--white); 
-    font-size: 11px; /* Ukuran font dikecilkan agar muat 1 baris di HP */
+    font-size: 11px; 
     letter-spacing: 0.5px;
 }
 
 /* --- RESPONSIVE --- */
 @media (min-width: 650px) {
     .gallery { grid-template-columns: repeat(4, 1fr); }
-    footer { font-size: 13px; } /* Sedikit lebih besar di layar PC */
+    footer { font-size: 13px; } 
 }
 </style>
 </head>
@@ -306,9 +307,9 @@ Keep shining, my favorite person!
     </div>
 </section>
 
-<!-- FOOTER YANG SUDAH DIPERKECIL -->
+<!-- FOOTER -->
 <footer>
-    Dibuat dengan sepenuh hati (dan sedikit puyeng) oleh FITRA.
+    Dibuat dengan sepenuh hati (dan sedikit puyeng) oleh Fitra 🙌
 </footer>
 
 <!-- LIGHTBOX HTML -->
