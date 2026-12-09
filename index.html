@@ -103,21 +103,19 @@ button.yellow { background: var(--yellow); }
     filter: drop-shadow(2px 4px 0 rgba(0,0,0,0.2)); 
     transition: transform 0.2s;
 }
-/* Saat sedang di-drag, matikan transisi agar gerakannya instan mengikuti jari */
 .sticker.dragging { 
     transition: none !important; 
     cursor: grabbing; 
     transform: scale(1.2) !important; 
     z-index: 10000;
 }
-/* Animasi mengambang (hanya berjalan kalau tidak sedang di-drag) */
 .sticker.floating:not(.dragging) { animation: float 3s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-15deg); } 50% { transform: translateY(-20px) rotate(-5deg); } }
 
-/* Posisi awal stiker (Hanya 3 stiker) */
+/* Posisi awal stiker */
 .st-1 { top: 15%; left: 10%; transform: rotate(-15deg); }
 .st-2 { top: 45%; right: 10%; transform: rotate(20deg); }
-.st-3 { top: 75%; left: 20%; transform: rotate(10deg); font-size: 65px; } /* Stiker Kado */
+.st-3 { top: 75%; left: 20%; transform: rotate(10deg); font-size: 65px; } 
 
 /* --- GALERI (POLAROID STYLE) --- */
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 40px; }
@@ -176,15 +174,27 @@ button.yellow { background: var(--yellow); }
 #musicBtn.playing { animation: none; background: var(--pink); color: white; }
 @keyframes spin-slow { 100% { transform: rotate(360deg); } }
 
+/* --- FOOTER (DIPERKECIL) --- */
+footer { 
+    text-align: center; 
+    padding: 30px 10px; 
+    font-weight: 700; 
+    background: var(--black); 
+    color: var(--white); 
+    font-size: 11px; /* Ukuran font dikecilkan agar muat 1 baris di HP */
+    letter-spacing: 0.5px;
+}
+
 /* --- RESPONSIVE --- */
 @media (min-width: 650px) {
     .gallery { grid-template-columns: repeat(4, 1fr); }
+    footer { font-size: 13px; } /* Sedikit lebih besar di layar PC */
 }
 </style>
 </head>
 <body>
 
-<!-- STIKER (Hanya 3 buah) -->
+<!-- STIKER -->
 <div class="sticker st-1 floating">🔥</div>
 <div class="sticker st-2 floating">✨</div>
 <div class="sticker st-3 floating">🎁</div>
@@ -296,8 +306,9 @@ Keep shining, my favorite person!
     </div>
 </section>
 
-<footer style="text-align: center; padding: 40px 20px; font-weight: 700; background: var(--black); color: var(--white);">
-    Dibuat dengan sepenuh hati (dan sedikit puyeng) oleh Fitra 💻✨
+<!-- FOOTER YANG SUDAH DIPERKECIL -->
+<footer>
+    Dibuat dengan sepenuh hati (dan sedikit puyeng) oleh FITRA.
 </footer>
 
 <!-- LIGHTBOX HTML -->
@@ -316,7 +327,6 @@ Keep shining, my favorite person!
     let offsetY = 0;
 
     stickers.forEach(sticker => {
-        // Saat mulai ditekan
         sticker.addEventListener('pointerdown', (e) => {
             activeSticker = sticker;
             sticker.classList.remove('floating'); 
@@ -330,7 +340,6 @@ Keep shining, my favorite person!
             e.preventDefault(); 
         });
 
-        // Saat digeser
         sticker.addEventListener('pointermove', (e) => {
             if (activeSticker !== sticker) return;
 
@@ -338,7 +347,6 @@ Keep shining, my favorite person!
             sticker.style.top = (e.clientY - offsetY) + 'px';
         });
 
-        // Saat dilepas
         sticker.addEventListener('pointerup', (e) => {
             if (activeSticker !== sticker) return;
             activeSticker = null;
@@ -346,8 +354,6 @@ Keep shining, my favorite person!
             
             sticker.classList.remove('dragging');
             sticker.classList.add('floating');
-            
-            // Biarkan posisi left dan top di tempat barunya (tidak di-reset)
         });
     });
 
