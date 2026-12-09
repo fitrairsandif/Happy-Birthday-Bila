@@ -92,7 +92,7 @@ button:active, .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 v
 button.pink { background: var(--pink); color: var(--white); }
 button.yellow { background: var(--yellow); }
 
-/* --- FLOATING STICKERS (BISA DIGESER) --- */
+/* --- FLOATING STICKERS (BISA DIGESER & MENTAL BALIK) --- */
 .sticker { 
     position: fixed; 
     font-size: 50px; 
@@ -101,10 +101,18 @@ button.yellow { background: var(--yellow); }
     user-select: none;
     touch-action: none; 
     filter: drop-shadow(2px 4px 0 rgba(0,0,0,0.2)); 
-    transition: transform 0.1s;
+    /* Transisi ini yang bikin dia mental balik dengan mulus */
+    transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s;
 }
-.sticker:active { cursor: grabbing; transform: scale(1.2) !important; }
-.sticker.floating { animation: float 3s ease-in-out infinite; }
+/* Saat sedang di-drag, matikan transisi agar gerakannya mengikuti jari tanpa lag */
+.sticker.dragging { 
+    transition: none !important; 
+    cursor: grabbing; 
+    transform: scale(1.2) !important; 
+    z-index: 10000;
+}
+/* Animasi mengambang (hanya berjalan kalau tidak sedang di-drag) */
+.sticker.floating:not(.dragging) { animation: float 3s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-15deg); } 50% { transform: translateY(-20px) rotate(-5deg); } }
 
 /* Posisi awal stiker (termasuk kado) */
@@ -179,12 +187,12 @@ button.yellow { background: var(--yellow); }
 </head>
 <body>
 
-<!-- STIKER YANG BISA DIGESER (Termasuk Kado) -->
+<!-- STIKER YANG BISA DIGESER & MENTAL BALIK -->
 <div class="sticker st-1 floating">🔥</div>
 <div class="sticker st-2 floating">💖</div>
 <div class="sticker st-3 floating">✨</div>
 <div class="sticker st-4 floating">😎</div>
-<div class="sticker st-5 floating">🎁</div> <!-- Stiker Kado sudah bisa digeser -->
+<div class="sticker st-5 floating">🎁</div>
 
 <!-- TEKS BERJALAN -->
 <div class="marquee-container">
@@ -211,7 +219,7 @@ button.yellow { background: var(--yellow); }
     <div class="wrap">
         <h1>HAPPY<br><span class="text-outline">BIRTHDAY</span><br><span class="highlight">SABILA!</span></h1>
         <p style="margin-top: 20px; font-size: 20px;">Selamat bertambah usia, orang yang paling bikin hari-hari <strong>jadi seru dan nggak ngebosenin!</strong></p>
-        <p style="font-size: 16px; color: #555;">Coba geser-geser emoji di layar pakai jarimu! 😜</p>
+        <p style="font-size: 16px; color: #555;">Coba tarik-tarik emoji di layar pakai jarimu, nanti dia balik lagi! 😜</p>
         
         <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
             <a class="btn pink" href="#memories">MULAI JELAJAHI 🚀</a>
@@ -306,17 +314,20 @@ Keep shining, my favorite person!
 <audio id="bgMusic" src="musik.mp3" loop preload="none"></audio>
 
 <script>
-    // --- LOGIKA DRAG & DROP STIKER ---
+    // --- LOGIKA DRAG & SNAP BACK STIKER ---
     const stickers = document.querySelectorAll('.sticker');
     let activeSticker = null;
     let offsetX = 0;
     let offsetY = 0;
 
     stickers.forEach(sticker => {
+        // Saat mulai ditekan/drag
         sticker.addEventListener('pointerdown', (e) => {
             activeSticker = sticker;
-            sticker.classList.remove('floating'); 
+            sticker.classList.remove('floating'); // Matikan animasi biar gak goyang
+            sticker.classList.add('dragging'); // Matikan transisi CSS biar gerak instan
             
+            // Hitung jarak jari ke pojok stiker
             const rect = sticker.getBoundingClientRect();
             offsetX = e.clientX - rect.left;
             offsetY = e.clientY - rect.top;
@@ -325,21 +336,33 @@ Keep shining, my favorite person!
             e.preventDefault(); 
         });
 
+        // Saat digeser
         sticker.addEventListener('pointermove', (e) => {
             if (activeSticker !== sticker) return;
 
+            // Ubah posisi
             sticker.style.left = (e.clientX - offsetX) + 'px';
             sticker.style.top = (e.clientY - offsetY) + 'px';
-            sticker.style.transform = 'scale(1.2) rotate(0deg)';
         });
 
+        // Saat jari/mouse dilepas
         sticker.addEventListener('pointerup', (e) => {
             if (activeSticker !== sticker) return;
             activeSticker = null;
             sticker.releasePointerCapture(e.pointerId);
             
-            sticker.style.transform = '';
-            sticker.classList.add('floating');
+            // Hapus class 'dragging' agar transisi CSS (bouncy) aktif kembali
+            sticker.classList.remove('dragging');
+            
+            // KOSONGKAN style left & top. 
+            // Ini akan memaksa stiker kembali ke posisi aslinya yang diatur di CSS (.st-1, .st-2, dll)
+            sticker.style.left = ''; 
+            sticker.style.top = '';
+
+            // Kembalikan animasi floating setelah proses mental balik selesai (0.6 detik)
+            setTimeout(() => {
+                sticker.classList.add('floating');
+            }, 600);
         });
     });
 
