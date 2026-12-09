@@ -6,23 +6,25 @@
 <meta name="theme-color" content="#fff4df">
 <title>Untuk Kamu, Sabila ✨</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600&display=swap');
+
 :root{--cream:#fff4df;--paper:#fffaf0;--ink:#513b2d;--orange:#e88a38;--gold:#f2c45c;--muted:#9b8067}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Quicksand',sans-serif;overflow-x:hidden}
 button{font:inherit}
 #stars{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,#e9b75a 0 1px,transparent 2px),radial-gradient(circle at 43% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 90% 80%,#e9b75a 0 1px,transparent 2px);background-size:170px 160px,220px 210px,190px 180px,250px 230px;opacity:.75}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:20px;padding:15px 8px;background:#fff4dfd9;backdrop-filter:blur(12px);font:12px Arial,sans-serif;letter-spacing:.08em}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:20px;padding:15px 8px;background:#fff4dfd9;backdrop-filter:blur(12px);font:13px 'Quicksand',sans-serif;font-weight:600;letter-spacing:.08em}
 nav a{color:var(--ink);text-decoration:none}
 section{min-height:100vh;padding:90px 22px 65px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
 .wrap{width:min(760px,100%);margin:auto}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--orange)}
-h1{font-size:clamp(42px,10vw,82px);font-weight:normal;line-height:1.02;margin:18px 0;color:#704b30}
-h2{font-size:clamp(32px,7vw,52px);font-weight:normal;margin:12px 0 18px}
-p{font-size:17px;line-height:1.8}
+.eyebrow{font:12px 'Quicksand',sans-serif;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--orange)}
+h1{font-family:'Caveat',cursive;font-size:clamp(55px,12vw,90px);font-weight:700;line-height:1;margin:18px 0;color:#704b30}
+h2{font-family:'Caveat',cursive;font-size:clamp(40px,9vw,60px);font-weight:700;margin:12px 0 18px}
+p{font-size:16px;line-height:1.8}
 .sub{color:var(--muted);font-style:italic}
-button,.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--orange);color:white;cursor:pointer;box-shadow:0 8px 22px #b86d3030;text-decoration:none;display:inline-block;margin:8px}
-button:hover,.btn:hover{transform:translateY(-2px)}
+button,.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--orange);color:white;cursor:pointer;box-shadow:0 8px 22px #b86d3030;text-decoration:none;display:inline-block;margin:8px;font-weight:600;transition:.3s;}
+button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #b86d3050;}
 .hero{overflow:hidden}
 .orbit{width:min(72vw,330px);aspect-ratio:1;border:1px solid #e7bd79;border-radius:50%;margin:30px auto;position:relative;display:grid;place-items:center;animation:spin 32s linear infinite}
 .planet{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe8a5,#f3b34f 48%,#d97837 100%);box-shadow:inset -18px -15px 25px #a9522838,0 0 55px #e8aa5b66;position:relative}
@@ -33,16 +35,16 @@ button:hover,.btn:hover{transform:translateY(-2px)}
 @keyframes float{50%{transform:translateY(-12px)}}
 .card{background:#fffaf0d9;border:1px solid #efd9b5;border-radius:24px;padding:28px;box-shadow:0 15px 45px #8b5c2a12}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
-.photo{border-radius:18px;overflow:hidden;background:#f3dfbf;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#9c7954;font:13px Arial,sans-serif;position:relative}
+.photo{border-radius:18px;overflow:hidden;background:#f3dfbf;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#9c7954;font:14px 'Quicksand',sans-serif;position:relative}
 .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .photo span{padding:12px}
-.caption{font:italic 14px Georgia,serif;color:var(--muted);margin-top:8px}
-.letter{text-align:left;white-space:pre-line}
-.signature{text-align:right;color:var(--orange);font-style:italic;font-size:22px}
+.caption{font:italic 14px 'Quicksand',sans-serif;color:var(--muted);margin-top:8px}
+.letter{text-align:left;white-space:pre-line;font-family:'Caveat',cursive;font-size:24px;line-height:1.6;}
+.signature{text-align:right;color:var(--orange);font-family:'Caveat',cursive;font-size:32px;font-weight:700;margin-top:20px;}
 .hidden{display:none}
 #surprise{margin-top:18px;padding:20px;border-radius:18px;background:#fff1d3;animation:appear .7s ease}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-footer{padding:30px;text-align:center;color:var(--muted);font:12px Arial,sans-serif}
+footer{padding:30px;text-align:center;color:var(--muted);font:13px 'Quicksand',sans-serif}
 @media(min-width:650px){.gallery{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -60,7 +62,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font:12px Arial,sans-se
   <p>Untuk <strong>[SABILA]</strong> — seseorang yang membuat hari-hariku lebih hangat, tumbuh dan lucu.</p>
   <a class="btn" href="#memories">Mulai perjalanan kita ✨</a>
   <div><button id="musicBtn" type="button">♫ Putar musik</button></div>
-  <p style="font:11px Arial;color:#9b8067">Musik mulai setelah tombol ditekan.</p>
+  <p style="font:12px 'Quicksand',sans-serif;color:#9b8067">Musik mulai setelah tombol ditekan.</p>
  </div>
 </section>
 
