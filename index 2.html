@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4df">
+<title>Untuk Kamu, Bintangku ✨</title>
+<style>
+:root{--cream:#fff4df;--paper:#fffaf0;--ink:#513b2d;--orange:#e88a38;--gold:#f2c45c;--muted:#9b8067}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+button{font:inherit}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,#e9b75a 0 1px,transparent 2px),radial-gradient(circle at 43% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 90% 80%,#e9b75a 0 1px,transparent 2px);background-size:170px 160px,220px 210px,190px 180px,250px 230px;opacity:.75}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:20px;padding:15px 8px;background:#fff4dfd9;backdrop-filter:blur(12px);font:12px Arial,sans-serif;letter-spacing:.08em}
+nav a{color:var(--ink);text-decoration:none}
+section{min-height:100vh;padding:90px 22px 65px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--orange)}
+h1{font-size:clamp(42px,10vw,82px);font-weight:normal;line-height:1.02;margin:18px 0;color:#704b30}
+h2{font-size:clamp(32px,7vw,52px);font-weight:normal;margin:12px 0 18px}
+p{font-size:17px;line-height:1.8}
+.sub{color:var(--muted);font-style:italic}
+button,.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--orange);color:white;cursor:pointer;box-shadow:0 8px 22px #b86d3030;text-decoration:none;display:inline-block;margin:8px}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.hero{overflow:hidden}
+.orbit{width:min(72vw,330px);aspect-ratio:1;border:1px solid #e7bd79;border-radius:50%;margin:30px auto;position:relative;display:grid;place-items:center;animation:spin 32s linear infinite}
+.planet{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe8a5,#f3b34f 48%,#d97837 100%);box-shadow:inset -18px -15px 25px #a9522838,0 0 55px #e8aa5b66;position:relative}
+.planet:after{content:"";position:absolute;width:130%;height:25%;border:8px solid #d99a52;border-left-color:#f5d58e;border-right-color:#c8783d;border-radius:50%;left:-15%;top:38%;transform:rotate(-22deg)}
+.moon{position:absolute;top:8%;left:15%;width:28px;height:28px;border-radius:50%;background:#fff1c9;box-shadow:0 0 22px #f6d58d}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.card{background:#fffaf0d9;border:1px solid #efd9b5;border-radius:24px;padding:28px;box-shadow:0 15px 45px #8b5c2a12}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.photo{border-radius:18px;overflow:hidden;background:#f3dfbf;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#9c7954;font:13px Arial,sans-serif;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{padding:12px}
+.caption{font:italic 14px Georgia,serif;color:var(--muted);margin-top:8px}
+.letter{text-align:left;white-space:pre-line}
+.signature{text-align:right;color:var(--orange);font-style:italic;font-size:22px}
+.hidden{display:none}
+#surprise{margin-top:18px;padding:20px;border-radius:18px;background:#fff1d3;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{padding:30px;text-align:center;color:var(--muted);font:12px Arial,sans-serif}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<nav><a href="#home">HOME</a><a href="#memories">MEMORIES</a><a href="#letter">LETTER</a><a href="#wish">WISH</a></nav>
+
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="eyebrow">a little universe, made for you</div>
+  <div class="orbit float"><div class="planet"></div><div class="moon"></div></div>
+  <h1>Happy Birthday,<br><span style="color:#df873d">My Favorite Star</span></h1>
+  <p class="sub">Hari ini, semesta terasa punya alasan lebih untuk bersinar.</p>
+  <p>Untuk <strong>[NAMA PACAR]</strong> — seseorang yang membuat hari-hariku lebih hangat.</p>
+  <a class="btn" href="#memories">Mulai perjalanan kita ✨</a>
+  <div><button id="musicBtn" type="button">♫ Putar musik</button></div>
+  <p style="font:11px Arial;color:#9b8067">Musik mulai setelah tombol ditekan.</p>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap">
+  <div class="eyebrow">our little universe</div><h2>Potongan cerita kita</h2>
+  <p class="sub">Beberapa momen sederhana yang selalu ingin aku simpan.</p>
+  <div class="gallery">
+   <div><div class="photo"><img src="foto1.jpg" alt="Kenangan pertama" onerror="this.remove();this.parentElement.querySelector('span').textContent='Ganti dengan foto1.jpg'"><span>Foto 1</span></div><div class="caption">Momen pertama yang berkesan</div></div>
+   <div><div class="photo"><img src="foto2.jpg" alt="Kenangan kedua" onerror="this.remove();this.parentElement.querySelector('span').textContent='Ganti dengan foto2.jpg'"><span>Foto 2</span></div><div class="caption">Hari yang ingin kuulang</div></div>
+   <div><div class="photo"><img src="foto3.jpg" alt="Kenangan ketiga" onerror="this.remove();this.parentElement.querySelector('span').textContent='Ganti dengan foto3.jpg'"><span>Foto 3</span></div><div class="caption">Senyum favoritku</div></div>
+   <div><div class="photo"><img src="foto4.jpg" alt="Kenangan keempat" onerror="this.remove();this.parentElement.querySelector('span').textContent='Ganti dengan foto4.jpg'"><span>Foto 4</span></div><div class="caption">Cerita yang terus bertumbuh</div></div>
+  </div>
+  <p class="sub" style="margin-top:25px">Dan masih banyak cerita yang belum kita tulis. 🌙</p>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap">
+  <div class="eyebrow">sealed with love</div><h2>Surat kecil untukmu</h2>
+  <div class="card letter">
+   Sayang,
+
+   Selamat ulang tahun. Terima kasih sudah hadir dan menjadi bagian indah dalam perjalanan hidupku.
+
+   Di hari spesialmu ini, aku berharap kamu selalu diberi kesehatan, ketenangan, keberanian untuk mengejar mimpi, dan banyak alasan untuk tersenyum.
+
+   Aku mungkin tidak selalu punya kata-kata yang sempurna, tetapi aku ingin terus belajar memahami, mendengarkan, dan tumbuh bersamamu. Semoga langkah-langkahmu ke depan dipenuhi hal baik. Dan semoga, di antara luasnya semesta, kita tetap saling menemukan.
+
+   Terima kasih sudah menjadi dirimu sendiri. Kamu berharga, hari ini dan seterusnya.
+   <div class="signature">Dengan sayang, [NAMAMU] ♡</div>
+  </div>
+ </div>
+</section>
+
+<section id="wish">
+ <div class="wrap">
+  <div class="eyebrow">make a little wish</div><h2>Satu harapan untukmu</h2>
+  <div class="orbit" style="width:190px;margin:20px auto"><div class="planet"></div><div class="moon"></div></div>
+  <p>Kalau hari ini kamu boleh meminta satu hal kepada semesta, semoga hal baik itu menemukan jalan menuju kamu.</p>
+  <button id="wishBtn" type="button">Klik untuk kejutan 💛</button>
+  <div id="surprise" class="hidden">
+   <div style="font-size:38px">🌟 💛 🌙</div>
+   <h2 style="font-size:30px">You are my favorite universe.</h2>
+   <p>Selamat bertambah usia. Semoga bahagiamu bertambah, sedihmu berkurang, dan semua doa baikmu menemukan waktunya.</p>
+   <p><strong>I love you. Happy Birthday!</strong></p>
+  </div>
+ </div>
+</section>
+<footer>Dibuat dengan sepenuh hati · untuk [NAMA PACAR] ♡</footer>
+<audio id="bgMusic" src="musik.mp3" loop preload="none"></audio>
+<script>
+const music=document.getElementById('bgMusic');
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ try{
+  if(music.paused){await music.play();musicBtn.textContent='Ⅱ Jeda musik';}
+  else{music.pause();musicBtn.textContent='♫ Putar musik';}
+ }catch(e){alert('Musik belum tersedia. Pastikan file musik.mp3 sudah diunggah ke repository.');}
+});
+document.getElementById('wishBtn').addEventListener('click',()=>{
+ document.getElementById('surprise').classList.remove('hidden');
+ document.getElementById('wishBtn').textContent='Kejutan terbuka 💛';
+ for(let i=0;i<18;i++){
+  const s=document.createElement('span');s.textContent=['✦','♡','✧','★'][i%4];
+  s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*100}vh;color:#e88a38;font-size:${14+Math.random()*22}px;pointer-events:none;z-index:20;animation:appear 1.2s ease-out forwards`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
+ }
+});
+</script>
+</body>
+</html>
